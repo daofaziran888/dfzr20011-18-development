@@ -20,6 +20,11 @@ from app.services.warning import WarningService
 from app.services.vehicle import VehicleService
 from app.services.meeting import MeetingService
 from app.services.marker import MarkerService
+from app.services.case_receipt import CaseReceiptService
+from app.services.inspection_todo import InspectionTodoService
+from app.services.mobile_pack import MobilePackService
+
+mobile_pack_service = MobilePackService()
 
 SERVICES: dict[str, BaseModuleService] = {
     "patrol_route": PatrolRouteService(),
@@ -40,6 +45,12 @@ SERVICES: dict[str, BaseModuleService] = {
     "vehicle": VehicleService(),
     "meeting": MeetingService(),
     "marker": MarkerService(),
+    "case_receipt": CaseReceiptService(),
+    "inspection_todo": InspectionTodoService(),
+    "mobile_pack": mobile_pack_service,
+    # 命名别名：移动查验包 / 查验包 / 证据包
+    "inspection_pack": mobile_pack_service,
+    "evidence_pack": mobile_pack_service,
 }
 
 

@@ -9,7 +9,7 @@ import os
 from pathlib import Path
 import sqlite3
 
-from app.seed import SEED_ROWS
+from app.seed import SEED_ROWS, SEED_CROSS_REFS
 
 
 class Store:
@@ -35,6 +35,11 @@ class Store:
                     (name, json.dumps(rows, ensure_ascii=False))
                     for name, rows in SEED_ROWS.items()
                 ],
+            )
+            # 种子权威关联（移动查验包按案件ID归集材料，号码文本仅作辅助）
+            db.executemany(
+                "INSERT OR IGNORE INTO cross_refs VALUES (?,?,?,?,?)",
+                list(SEED_CROSS_REFS),
             )
 
     def connect(self):

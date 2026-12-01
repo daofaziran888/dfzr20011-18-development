@@ -26,6 +26,8 @@
       </article>
     </div>
 
+    <ShiftReviewPanel v-if="meta.key === 'rectify'" data-testid="rectify-shift-review" />
+
     <p class="status-legend">
       <span v-for="item in statusSummary" :key="item.status" class="legend-item">
         {{ item.status }}：{{ item.count }}
@@ -109,6 +111,7 @@ import {
 } from '@/api/backend-service'
 import type { EntryRow } from '@/data/types'
 import { enqueueOffline, isOnline, getOfflineQueue, syncOfflineQueue } from '@/utils/offline-queue'
+import ShiftReviewPanel from '@/components/ShiftReviewPanel.vue'
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)

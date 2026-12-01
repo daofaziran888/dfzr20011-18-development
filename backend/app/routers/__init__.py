@@ -1,6 +1,4 @@
-"""业务路由汇总：所有模块共用一套资源路由，由领域服务完成分派。"""
-from __future__ import annotations
+"""业务路由汇总：移动查验包路由先注册，避免 /api/{module}/{id} 动态路由抢匹配。"""
+from app.routers import mobile_pack, resource
 
-from app.routers import resource
-
-ROUTERS = [resource]
+ROUTERS = [mobile_pack, resource]
